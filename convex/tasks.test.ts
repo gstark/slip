@@ -74,13 +74,15 @@ describe("tasks.create", () => {
     await expectCode(create("A", { parent: "zzzzzzzz" }), "NOT_FOUND");
   });
 
-  it("allows 3 levels and rejects a fourth level", async () => {
+  it("allows 8 levels and rejects a ninth level", async () => {
     const { create } = await setup();
-    const epic = await create("Epic");
-    const task = await create("Task", { parent: epic.shortId });
-    const subtask = await create("Subtask", { parent: task.shortId });
-    expect(subtask.parentShortId).toBe(task.shortId);
-    await expectCode(create("Too deep", { parent: subtask.shortId }), "MAX_DEPTH");
+    let last = await create("Level 1");
+    for (let level = 2; level <= 8; level++) {
+      const next = await create(`Level ${level}`, { parent: last.shortId });
+      expect(next.parentShortId).toBe(last.shortId);
+      last = next;
+    }
+    await expectCode(create("Too deep", { parent: last.shortId }), "MAX_DEPTH");
   });
 
   it("rejects a parent in a different project and rolls back the new project row", async () => {

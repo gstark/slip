@@ -49,7 +49,7 @@ Keep one task when:
 - The items are tightly coupled.
 - The plan has fewer than 10 lines of real content.
 
-A tree has 3 levels at most: epic, task, and subtask.
+A tree has 8 levels at most.
 
 ## Step 3: Create the Subtasks
 

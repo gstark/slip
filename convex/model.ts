@@ -8,8 +8,8 @@ import type { commitValidator, eventKindValidator } from "./schema";
 // for `_id`, `_creationTime`, and differences between JSON and Convex's own encoding.
 const MAX_DOC_BYTES = 1_000_000;
 const encoder = new TextEncoder();
-// Depth of the lowest allowed level: epic 0, task 1, subtask 2.
-const MAX_DEPTH = 2;
+// Depth of the lowest allowed level. The root is 0, so a tree has 8 levels at most.
+const MAX_DEPTH = 7;
 const SHORT_ID_ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz";
 
 export type TaskView = {
@@ -169,7 +169,7 @@ export async function checkParent(
   }
   const height = taskId ? await heightOf(ctx, taskId) : 0;
   if ((await depthOf(ctx, parent)) + 1 + height > MAX_DEPTH) {
-    fail("MAX_DEPTH", "The subtask tree must be 3 levels deep at most");
+    fail("MAX_DEPTH", "The subtask tree must be 8 levels deep at most");
   }
 }
 

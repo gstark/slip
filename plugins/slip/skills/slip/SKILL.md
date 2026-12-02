@@ -86,7 +86,7 @@ Then run `slip start <id>`.
 
 ## Hierarchies
 
-A tree has 3 levels at most: epic, task, and subtask.
+A tree has 8 levels at most.
 
 - A small change in 1 or 2 files: one task.
 - A feature with 3 to 7 steps: a task with subtasks.

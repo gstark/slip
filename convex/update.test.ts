@@ -84,11 +84,16 @@ describe("tasks.update", () => {
     const { t, token, create } = await setup();
     const a = await create("A");
     await create("A1", { parent: a.shortId });
-    const b = await create("B");
-    const b1 = await create("B1", { parent: b.shortId });
-    await expectCode(t.mutation(api.tasks.update, { token, id: a.shortId, parent: b1.shortId }), "MAX_DEPTH");
-    const moved = await t.mutation(api.tasks.update, { token, id: a.shortId, parent: b.shortId });
-    expect(moved.parentShortId).toBe(b.shortId);
+    // A chain of 7 levels: B1 at depth 0 through B7 at depth 6.
+    const chain = [await create("B1")];
+    for (let level = 2; level <= 7; level++) {
+      chain.push(await create(`B${level}`, { parent: chain[chain.length - 1].shortId }));
+    }
+    const b7 = chain[6];
+    const b6 = chain[5];
+    await expectCode(t.mutation(api.tasks.update, { token, id: a.shortId, parent: b7.shortId }), "MAX_DEPTH");
+    const moved = await t.mutation(api.tasks.update, { token, id: a.shortId, parent: b6.shortId });
+    expect(moved.parentShortId).toBe(b6.shortId);
   });
 
   it("rejects a parent in a different project", async () => {

@@ -113,7 +113,7 @@ flowchart LR
 
 The server must enforce these rules in every mutation:
 
-1. A subtask tree must be 3 levels deep at most: epic, task, and subtask.
+1. A subtask tree must be 8 levels deep at most.
 2. A parent must be in the same project as its child.
 3. A task cannot become its own ancestor.
 4. A task must not close while it has open children. Other mutations can put an open task under a closed parent. For example, `reopen` does not reopen the parent.
@@ -185,7 +185,7 @@ The server must throw `ConvexError` with data `{ code, message }`.
 | `UNAUTHORIZED` | The token is missing, unknown, or revoked. |
 | `NOT_FOUND` | The task does not exist, or the project of a task does not exist. |
 | `INVALID_INPUT` | A field is out of range. |
-| `MAX_DEPTH` | The subtask tree would exceed 3 levels. |
+| `MAX_DEPTH` | The subtask tree would exceed 8 levels. |
 | `PARENT_CYCLE` | The task would become its own ancestor. |
 | `CROSS_PROJECT` | The parent or blocker is in a different project. |
 | `BLOCKER_CYCLE` | The blocker would create a cycle, or a task would block itself. |
